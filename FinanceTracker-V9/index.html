@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101411"><meta name="description" content="FinanceTracker V9 — private, local-first personal finance dashboard">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>FinanceTracker V9</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">F</span><span>Finance<span class="muted">Tracker</span><small>PERSONAL FINANCE / V9</small></span></a><div class="top-actions"><span class="privacy"><i></i> PRIVATE & LOCAL</span><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button></div></header>
+<main class="wrap">
+<section class="welcome"><div><p class="eyebrow">YOUR MONEY, IN FOCUS</p><h1>Financial overview</h1><p class="sub">A clearer picture of where your money goes.</p></div><button class="primary" id="addBtn">＋ Add transaction</button></section>
+<section class="stats">
+<article class="stat"><span>Total balance</span><strong id="balance">$0.00</strong><small>Income minus expenses</small></article>
+<article class="stat"><span>Total income</span><strong id="income" class="green">$0.00</strong><small>Recorded income</small></article>
+<article class="stat"><span>Total expenses</span><strong id="expenses" class="red">$0.00</strong><small>Recorded spending</small></article>
+<article class="stat"><span>Savings rate</span><strong id="savings">0%</strong><small>Income saved</small></article>
+</section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">ACTIVITY</p><h2>Transactions</h2></div><div class="filters"><input id="search" type="search" placeholder="Search transactions…"><select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div></div>
+<div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th class="right">Amount</th><th></th></tr></thead><tbody id="transactions"><tr><td colspan="6" class="empty">No transactions yet. Add your first transaction.</td></tr></tbody></table></div>
+</section>
+<section class="lower">
+<article class="panel"><div class="panel-head"><div><p class="eyebrow">SPENDING</p><h2>Expense categories</h2></div></div><div id="categories" class="category-list"><p class="empty">Your category breakdown will appear here.</p></div></article>
+<article class="panel"><div class="panel-head"><div><p class="eyebrow">MONTHLY PLAN</p><h2>Budgets</h2></div></div><form id="budgetForm" class="budget-form"><select id="budgetCategory" aria-label="Budget category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Entertainment</option><option>Other</option></select><input id="budgetAmount" type="number" min="1" step=".01" placeholder="Monthly limit" required><button class="secondary">Set</button></form><div id="budgets" class="category-list"><p class="empty">No budgets set.</p></div></article>
+</section>
+<section class="panel tools"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2>Settings & backups</h2><p class="sub">Records stay in this browser. Export backups regularly.</p></div><div class="tool-actions"><label>Currency <select id="currency"><option>USD</option><option>PKR</option><option>EUR</option><option>GBP</option><option>AED</option><option>INR</option><option>CAD</option><option>AUD</option></select></label><button class="secondary" id="exportCsv">Export CSV</button><button class="secondary" id="backup">Backup JSON</button><label class="secondary file-label">Restore JSON<input type="file" id="restore" accept="application/json"></label></div></section>
+<footer><span>FinanceTracker V9</span><span>Local-first • No bank connection • No cloud sync</span></footer>
+</main>
+<dialog id="transactionDialog"><form id="transactionForm" method="dialog" class="dialog-card"><div class="panel-head"><div><p class="eyebrow">RECORD A MOVEMENT</p><h2 id="dialogTitle">Add transaction</h2></div><button type="button" id="closeDialog" class="icon-btn">×</button></div><input type="hidden" id="editId"><label>Description<input id="description" maxlength="70" required placeholder="e.g. Monthly salary"></label><div class="form-row"><label>Amount<input id="amount" type="number" min=".01" step=".01" required placeholder="0.00"></label><label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label></div><div class="form-row"><label>Category<select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Entertainment</option><option>Salary</option><option>Business</option><option>Other</option></select></label><label>Date<input id="date" type="date" required></label></div><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save transaction</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
